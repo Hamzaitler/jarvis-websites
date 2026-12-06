@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="de" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShiaStore | Zeitlose Eleganz & Modest Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          },
+          colors: {
+            brand: {
+              emerald: '#0f766e',
+              teal: '#14b8a6',
+              gold: '#d97706',
+              amber: '#f59e0b',
+              indigo: '#312e81',
+              violet: '#4c1d95',
+              dark: '#090d16',
+              cardDark: '#111827',
+              borderDark: '#1f2937'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glassmorphism-light {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .glassmorphism-dark {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gradient-hero {
+      background: radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.25) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 75%, rgba(76, 29, 149, 0.3) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.12) 0%, transparent 60%);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#090d16] dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-brand-teal selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-gradient-to-r from-brand-indigo via-brand-emerald to-brand-violet text-white text-xs sm:text-sm font-medium py-2 px-4 text-center tracking-wide">
+    ✨ Frühlings-Kollektion 2025 online | Kostenloser Expressversand ab 79 € | 30 Tage Rückgaberecht
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 border-b border-slate-200/80 dark:border-slate-800/80 glassmorphism-light dark:glassmorphism-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- LOGO -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-teal via-brand-emerald to-brand-amber flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-teal-500/20 group-hover:rotate-6 transition-transform">
+          S
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-teal-600 via-indigo-600 to-amber-600 dark:from-teal-300 dark:via-indigo-300 dark:to-amber-300 bg-clip-text text-transparent font-serif">
+            ShiaStore
+          </span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold -mt-1">Modest Couture</span>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
+        <a href="#kollektion" class="text-slate-700 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-teal transition-colors">Kollektion</a>
+        <a href="#kollektion" onclick="filterCategory('men')" class="text-slate-700 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-teal transition-colors">Männer</a>
+        <a href="#kollektion" onclick="filterCategory('women')" class="text-slate-700 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-teal transition-colors">Frauen</a>
+        <a href="#kollektion" onclick="filterCategory('kids')" class="text-slate-700 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-teal transition-colors">Kinder</a>
+        <a href="#kontakt" class="text-slate-700 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-teal transition-colors">Kontakt</a>
+      </nav>
+
+      <!-- RIGHT ICONS: THEME TOGGLE, CART & MOBILE BURGER -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        
+        <!-- THEME SWITCHER -->
+        <button id="themeToggleBtn" aria-label="Farbmodus umschalten" class="p-2.5 rounded-full border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all">
+          <!-- Moon Icon (Light Mode) -->
+          <svg id="moonIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <!-- Sun Icon (Dark Mode) -->
+          <svg id="sunIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </button>
+
+        <!-- CART ICON BUTTON -->
+        <button id="openCartBtn" class="relative p-2.5 rounded-full bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700/80 text-slate-800 dark:text-slate-100 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md scale-100 transition-transform">0</span>
+        </button>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button id="mobileMenuBtn" aria-label="Menü öffnen" class="md:hidden p-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION DROPDOWN -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 px-6 py-5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex flex-col gap-4">
+      <a href="#kollektion" class="mobile-nav-link text-base font-medium text-slate-800 dark:text-slate-100">Kollektion ansehen</a>
+      <a href="#kollektion" onclick="filterCategory('men'); closeMobileMenu();" class="mobile-nav-link text-base font-medium text-slate-600 dark:text-slate-300">Herrenmode</a>
+      <a href="#kollektion" onclick="filterCategory('women'); closeMobileMenu();" class="mobile-nav-link text-base font-medium text-slate-600 dark:text-slate-300">Damen & Abayas</a>
+      <a href="#kollektion" onclick="filterCategory('kids'); closeMobileMenu();" class="mobile-nav-link text-base font-medium text-slate-600 dark:text-slate-300">Kindermode</a>
+      <a href="#kontakt" class="mobile-nav-link text-base font-medium text-slate-600 dark:text-slate-300">Hilfe & Kontakt</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[85vh] flex items-center overflow-hidden gradient-hero pt-8 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- LEFT COLUMN: COPY -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 dark:bg-teal-500/20 border border-teal-500/30 text-teal-700 dark:text-teal-300 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-teal-500 animate-ping"></span>
+            Neuheiten: Sommer & Festtags-Kollektion 2025
+          </div>
+          
+          <h1 class="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight font-serif leading-[1.1]">
+            Zeitlose Werte.<br>
+            <span class="bg-gradient-to-r from-teal-500 via-indigo-500 to-amber-500 bg-clip-text text-transparent">
+              Zeitgemäße Eleganz.
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            Entdecke ShiaStore – die Premium-Adresse für moderne Modest Fashion, maßgeschneiderte Thobes, luxuriöse Abayas und stilvolle Streetwear mit spirituellem Anspruch.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#kollektion" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-teal via-brand-emerald to-brand-indigo hover:opacity-95 text-white font-semibold text-center shadow-lg shadow-teal-500/25 transition-transform hover:-translate-y-0.5 active:translate-y-0">
+              Jetzt Kollektion entdecken
+            </a>
+            <a href="#kategorien" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-semibold text-center transition-colors">
+              Abteilungen erkunden
+            </a>
+          </div>
+
+          <!-- TRUST NUMBERS -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">100%</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Bio-Stoffe & Seide</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">25k+</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Zufriedene Kunden</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">4.9/5</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Kundenbewertung</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: HERO SHOWCASE CARDS -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Glass Decorative Card -->
+            <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/20 dark:border-slate-700/50 relative group">
+              <img 
+                src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=80" 
+                alt="Moderne Abaya & Thobe Fashion" 
+                class="w-full h-[480px] object-cover group-hover:scale-105 transition-transform duration-700"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl glassmorphism-dark text-white">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">Signature Drop</span>
+                  <span class="text-sm font-bold bg-teal-500/30 px-2.5 py-0.5 rounded-full text-teal-300">Limitiert</span>
+                </div>
+                <h3 class="text-lg font-bold font-serif">Al-Noor Samt Abaya & Emir Thobe</h3>
+                <p class="text-xs text-slate-300 mt-1">Handgefertigte Stickereien mit feinsten Goldfadendetails.</p>
+              </div>
+            </div>
+
+            <!-- Floating Badge Card -->
+            <div class="hidden sm:flex absolute -bottom-6 -left-6 items-center gap-3 p-4 rounded-2xl glassmorphism-light dark:glassmorphism-dark shadow-xl border border-white/40 dark:border-slate-700/60">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Geprüfte Qualität</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Modest Couture Zertifiziert</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STORE HIGHLIGHTS / VALUE PROPOSITION -->
+  <section class="py-12 border-y border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <div class="flex items-start gap-4">
+          <div class="p-3 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Kostenloser Versand</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">In ganz Deutschland & Österreich ab 79 € Bestellwert.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="p-3 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Ethische Produktion</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Faire Löhne und umweltfreundliche, zertifizierte Textilien.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="p-3 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm">30 Tage Retoure</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Einfache, unkomplizierte Rücksendung oder Umtausch.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="p-3 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Exzellenter Support</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Persönliche Beratung via WhatsApp & E-Mail 7 Tage die Woche.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY SPOTLIGHT SECTION -->
+  <section id="kategorien" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Abteilungen</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold font-serif mt-2 text-slate-900 dark:text-white">
+        Für jeden Anlass das Passende
+      </h2>
+      <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-3">
+        Wähle deinen Bereich und erlebe zeitlose Schnitte, atmungsaktive Stoffe und moderne Details.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- WOMEN CATEGORY -->
+      <div onclick="filterCategory('women')" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96 shadow-lg border border-slate-200/50 dark:border-slate-800">
+        <img 
+          src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80" 
+          alt="Frauen Kollektion Abayas" 
+          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+        >
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Modest Fashion</span>
+          <h3 class="text-2xl font-bold text-white font-serif mt-1">Frauen & Abayas</h3>
+          <p class="text-xs text-slate-300 mt-1">Seiden-Hijabs, moderne Überwürfe & Abend-Abayas.</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-teal-400 group-hover:translate-x-1 transition-transform">
+            Kategorie ansehen &rarr;
+          </span>
+        </div>
+      </div>
+
+      <!-- MEN CATEGORY -->
+      <div onclick="filterCategory('men')" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96 shadow-lg border border-slate-200/50 dark:border-slate-800">
+        <img 
+          src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80" 
+          alt="Herren Kollektion Thobes" 
+          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+        >
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <span class="text-xs font-semibold text-teal-400 uppercase tracking-wider">Klassisch & Modern</span>
+          <h3 class="text-2xl font-bold text-white font-serif mt-1">Männer & Thobes</h3>
+          <p class="text-xs text-slate-300 mt-1">Omanische & emiratische Thobes, Leinenhemden & Hoodies.</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-teal-400 group-hover:translate-x-1 transition-transform">
+            Kategorie ansehen &rarr;
+          </span>
+        </div>
+      </div>
+
+      <!-- KIDS CATEGORY -->
+      <div onclick="filterCategory('kids')" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96 shadow-lg border border-slate-200/50 dark:border-slate-800">
+        <img 
+          src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80" 
+          alt="Kinder Festkleidung" 
+          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+        >
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Sanft & Bequem</span>
+          <h3 class="text-2xl font-bold text-white font-serif mt-1">Kinder & Festmode</h3>
+          <p class="text-xs text-slate-300 mt-1">Bequeme Kinder-Thobes, Kleider & Festtagskombinationen.</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-teal-400 group-hover:translate-x-1 transition-transform">
+            Kategorie ansehen &rarr;
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRODUCT CATALOG SECTION -->
+  <section id="kollektion" class="py-16 bg-slate-100/50 dark:bg-slate-900/20 border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Auswahl & Sortiment</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-serif text-slate-900 dark:text-white mt-1">
+            Aktuelle ShiaStore Kollektion
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Wähle deine passende Größe und lege deinen Favoriten direkt in den Warenkorb.
+          </p>
+        </div>
+
+        <!-- FILTER BUTTONS -->
+        <div class="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+          <button onclick="filterCategory('all')" data-cat="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brand-teal to-brand-emerald text-white shadow-sm">
+            Alle (10)
+          </button>
+          <button onclick="filterCategory('men')" data-cat="men" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+            Männer
+          </button>
+          <button onclick="filterCategory('women')" data-cat="women" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+            Frauen
+          </button>
+          <button onclick="filterCategory('kids')" data-cat="kids" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+            Kinder
+          </button>
+        </div>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+        <!-- Dynamically injected via JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BANNER PROMO / STORY -->
+  <section class="py-20 relative overflow-hidden bg-gradient-to-r from-brand-indigo via-slate-900 to-brand-violet text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl space-y-6">
+        <span class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+          ShiaStore Manufaktur
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold font-serif leading-tight">
+          Feinste Stoffe, inspiriert von Jahrhunderten voller Tradition.
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Unsere Kleidungsstücke werden in sorgfältiger Handarbeit gefertigt. Ob schwere ägyptische Baumwolle für unsere Thobes oder seidenweicher Chiffon für unsere Abayas: Bei ShiaStore vereinen sich religiöse Ästhetik und kompromisslose Premium-Qualität.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a href="#kollektion" class="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition-all shadow-lg shadow-amber-500/20">
+            Jetzt Bestseller bestellen
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & NEWSLETTER SECTION -->
+  <section id="kontakt" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- CONTACT INFO -->
+      <div class="lg:col-span-5 space-y-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Kontakt & Beratung</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold font-serif text-slate-900 dark:text-white">
+          Hast du Fragen zu deiner Größe oder Bestellung?
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+          Unser deutsch- & arabischsprachiges Kundenteam hilft dir gerne bei individuellen Maßanfertigungen, Großbestellungen oder Lieferfragen weiter.
+        </p>
+
+        <div class="space-y-4 pt-4">
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">E-Mail Kundendienst</p>
+              <p class="text-sm font-bold text-slate-900 dark:text-white">support@shiastore.de</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">WhatsApp VIP Support</p>
+              <p class="text-sm font-bold text-slate-900 dark:text-white">+49 (0) 176 98765432</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Showroom & Flagship</p>
+              <p class="text-sm font-bold text-slate-900 dark:text-white">Königsallee 42, 40212 Düsseldorf</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
+        <h3 class="text-xl font-bold font-serif mb-2 text-slate-900 dark:text-white">Nachricht senden</h3>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">Wir antworten in der Regel innerhalb von 2 Stunden.</p>
+
+        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Dein Name *</label>
+              <input type="text" required placeholder="Ali Reza" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Deine E-Mail *</label>
+              <input type="email" required placeholder="ali@beispiel.de" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Betreff</label>
+            <input type="text" placeholder="Frage zur Größentabelle / Sonderanfertigung" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nachricht *</label>
+            <textarea rows="4" required placeholder="Wie kann dir unser Team behilflich sein?" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-teal to-brand-emerald hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-teal-500/25 transition-transform hover:-translate-y-0.5">
+            Nachricht absenden
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 pt-16 pb-12 text-slate-500 dark:text-slate-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800/80">
+        
+        <!-- BRAND COL -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-teal to-brand-amber flex items-center justify-center text-white font-bold text-base">
+              S
+            </div>
+            <span class="text-xl font-bold font-serif text-slate-900 dark:text-white">ShiaStore</span>
+          </div>
+          <p class="text-xs leading-relaxed max-w-sm">
+            ShiaStore ist dein kuratierter Premium-Shop für exklusive orientalische Mode, Designer-Abayas, traditionelle Thobes und zeitlose Essentials für die ganze Familie.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <span class="text-xs bg-slate-100 dark:bg-slate-900 px-3 py-1 rounded-md border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">🇩🇪 Deutschland</span>
+            <span class="text-xs bg-slate-100 dark:bg-slate-900 px-3 py-1 rounded-md border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">🇦🇹 Österreich</span>
+            <span class="text-xs bg-slate-100 dark:bg-slate-900 px-3 py-1 rounded-md border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">🇨🇭 Schweiz</span>
+          </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-xs uppercase tracking-wider">Kategorien</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#kollektion" onclick="filterCategory('men')" class="hover:text-brand-teal transition-colors">Herrenmode & Thobes</a></li>
+            <li><a href="#kollektion" onclick="filterCategory('women')" class="hover:text-brand-teal transition-colors">Abayas & Hijabs</a></li>
+            <li><a href="#kollektion" onclick="filterCategory('kids')" class="hover:text-brand-teal transition-colors">Kinderkollektion</a></li>
+            <li><a href="#kollektion" class="hover:text-brand-teal transition-colors">Neuheiten 2025</a></li>
+            <li><a href="#kollektion" class="hover:text-brand-teal transition-colors">Festtagsangebote</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-xs uppercase tracking-wider">Kundenservice</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#kontakt" class="hover:text-brand-teal transition-colors">Größentabelle & Passform</a></li>
+            <li><a href="#kontakt" class="hover:text-brand-teal transition-colors">Versand & Lieferzeiten</a></li>
+            <li><a href="#kontakt" class="hover:text-brand-teal transition-colors">Rücksendungen & Widerruf</a></li>
+            <li><a href="#kontakt" class="hover:text-brand-teal transition-colors">Zahlungsarten</a></li>
+            <li><a href="#kontakt" class="hover:text-brand-teal transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-xs uppercase tracking-wider">Rechtliches</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#" class="hover:text-brand-teal transition-colors">Impressum</a></li>
+            <li><a href="#" class="hover:text-brand-teal transition-colors">Datenschutz</a></li>
+            <li><a href="#" class="hover:text-brand-teal transition-colors">AGB</a></li>
+            <li><a href="#" class="hover:text-brand-teal transition-colors">Cookie-Einstellungen</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- COPYRIGHT & SECURE PAYMENTS -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <p>&copy; 2025 ShiaStore Modest Couture GmbH. Alle Rechte vorbehalten.</p>
+        <div class="flex items-center gap-2 text-slate-400">
+          <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-900 font-mono text-[10px] border border-slate-200 dark:border-slate-800">PayPal</span>
+          <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-900 font-mono text-[10px] border border-slate-200 dark:border-slate-800">Klarna</span>
+          <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-900 font-mono text-[10px] border border-slate-200 dark:border-slate-800">Visa / Mastercard</span>
+          <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-900 font-mono text-[10px] border border-slate-200 dark:border-slate-800">Apple Pay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SLIDE-OVER DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none transition-all duration-300">
+    <!-- Overlay Backdrop -->
+    <div id="cartBackdrop" onclick="toggleCart(false)" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div id="cartPanel" class="w-screen max-w-md transform translate-x-full transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 shadow-2xl flex flex-col pointer-events-auto border-l border-slate-200 dark:border-slate-800">
+        
+        <!-- DRAWER HEADER -->
+        <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h3 class="text-xl font-bold font-serif text-slate-900 dark:text-white">Dein Warenkorb</h3>
+            <span id="cartHeaderBadge" class="bg-teal-500/10 text-teal-600 dark:text-teal-400 text-xs px-2.5 py-0.5 rounded-full font-bold">0 Artikel</span>
+          </div>
+          <button onclick="toggleCart(false)" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- DRAWER ITEMS LIST -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- DRAWER FOOTER / TOTAL & CHECKOUT -->
+        <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 space-y-4">
+          <div class="space-y-1.5 text-sm">
+            <div class="flex justify-between text-slate-500 dark:text-slate-400">
+              <span>Zwischensumme</span>
+              <span id="cartSubtotal" class="font-semibold text-slate-900 dark:text-white">0,00 €</span>
+            </div>
+            <div class="flex justify-between text-slate-500 dark:text-slate-400">
+              <span>Versandkosten</span>
+              <span id="cartShipping" class="font-semibold text-teal-600 dark:text-teal-400">Kostenlos</span>
+            </div>
+            <div class="border-t border-slate-200 dark:border-slate-800 pt-2 flex justify-between text-base font-extrabold text-slate-900 dark:text-white">
+              <span>Gesamtsumme (inkl. MwSt.)</span>
+              <span id="cartGrandTotal" class="text-brand-teal dark:text-brand-amber">0,00 €</span>
+            </div>
+          </div>
+
+          <button onclick="handleCheckout()" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-teal via-brand-emerald to-brand-indigo hover:opacity-95 text-white font-bold text-sm shadow-xl shadow-teal-500/20 transition-all flex items-center justify-center gap-2">
+            <span>Sicher zur Kasse gehen</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </button>
+
+          <p class="text-[11px] text-center text-slate-400">
+            🔒 Verschlüsselte 256-Bit SSL-Zahlung | 30 Tage Rückgabegarantie
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-teal-500/40 flex items-center gap-3">
+      <div class="w-7 h-7 rounded-full bg-teal-500 flex items-center justify-center text-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <div id="toastMessage" class="text-xs sm:text-sm font-semibold">Artikel hinzugefügt</div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT SUCCESS MODAL -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 overflow-hidden flex items-center justify-center px-4 bg-slate-950/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-900 max-w-md w-full rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-5 transform scale-95 transition-transform duration-300">
+      <div class="w-16 h-16 rounded-full bg-teal-500/20 text-teal-500 mx-auto flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-2xl font-bold font-serif text-slate-900 dark:text-white">Vielen Dank für deine Bestellung!</h3>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
+          Deine Bestellung bei <strong class="text-brand-teal">ShiaStore</strong> wurde erfolgreich empfangen. Wir bereiten dein Paket sorgfältig für den Versand vor.
+        </p>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-left text-xs space-y-1.5 border border-slate-200 dark:border-slate-700/60">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Bestellnummer:</span>
+          <span class="font-mono font-bold text-slate-800 dark:text-slate-200">#SHIA-2025-9841</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Status:</span>
+          <span class="text-teal-600 dark:text-teal-400 font-semibold">Zahlung bestätigt</span>
+        </div>
+      </div>
+      <button onclick="closeCheckoutModal()" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white dark:text-slate-900 text-white font-bold text-sm transition-all">
+        Weiter einkaufen
+      </button>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC JAVASCRIPT -->
+  <script>
+    // 1. DATA: PRODUCTS DEFINITIONS (10 items)
+    const products = [
+      {
+        id: 1,
+        title: "Al-Emir Seiden-Thobe",
+        category: "men",
+        categoryLabel: "Männer • Thobe",
+        price: 89.90,
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80",
+        description: "Edler emiratische Schnitt mit dezenter Kragen-Stickerei und feiner Baumwollmischung."
+      },
+      {
+        id: 2,
+        title: "Noor Dubai Chiffon Abaya",
+        category: "women",
+        categoryLabel: "Frauen • Abaya",
+        price: 119.50,
+        image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80",
+        description: "Fließender Schnitt, doppellagiger Chiffon mit passendem Gürtel und zarten Ärmelakzenten."
+      },
+      {
+        id: 3,
+        title: "Al-Quds Signature Hoodie",
+        category: "men",
+        categoryLabel: "Männer • Streetwear",
+        price: 64.90,
+        image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80",
+        description: "Schwerer 420 GSM Bio-Baumwoll-Hoodie mit erhabener Kalligrafie-Prägung am Rücken."
+      },
+      {
+        id: 4,
+        title: "Zahra Samt-Kaftan Kleid",
+        category: "women",
+        categoryLabel: "Frauen • Festkleidung",
+        price: 139.00,
+        image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80",
+        description: "Tiefes Smaragdgrün mit goldenen Borten – perfekt für Hochzeiten & Eid-Feiertage."
+      },
+      {
+        id: 5,
+        title: "Junior Emir Fest-Thobe",
+        category: "kids",
+        categoryLabel: "Kinder • Jungen",
+        price: 49.90,
+        image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80",
+        description: "Sanfte, knitterfreie Baumwolle für höchsten Tragekomfort beim Eid-Gebet & Familienfeiern."
+      },
+      {
+        id: 6,
+        title: "Medina Leinenhemd Loose-Fit",
+        category: "men",
+        categoryLabel: "Männer • Hemden",
+        price: 54.90,
+        image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80",
+        description: "Atmungsaktives Naturleinen mit Stehkragen für warme Tage und stilvollen Komfort."
+      },
+      {
+        id: 7,
+        title: "Maryam Jersey Hijab Set (3er)",
+        category: "women",
+        categoryLabel: "Frauen • Hijabs",
+        price: 34.90,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+        description: "3 Premium Stretch-Jersey Hijabs in Erd-, Mocca- und Creme-Nuancen. Blickdicht & rutschfest."
+      },
+      {
+        id: 8,
+        title: "Princess Aya Tüllkleid",
+        category: "kids",
+        categoryLabel: "Kinder • Mädchen",
+        price: 59.00,
+        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80",
+        description: "Bezauberndes Festkleidchen mit zarten Stickereien und weichem Baumwollfutter."
+      },
+      {
+        id: 9,
+        title: "Oman Sultan Classic Thobe",
+        category: "men",
+        categoryLabel: "Männer • Tradition",
+        price: 94.00,
+        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80",
+        description: "Klassische omani Quaste (Tarbousha) in nachtblau mit seidenmattem Finish."
+      },
+      {
+        id: 10,
+        title: "Safiya Minimalist Kimono",
+        category: "women",
+        categoryLabel: "Frauen • Modest Wear",
+        price: 84.50,
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80",
+        description: "Zeitloser offener Überwurf mit weiten Ärmeln, vielseitig kombinierbar für jeden Tag."
+      }
+    ];
+
+    // Selected sizes storage per product card (default: 'M')
+    const selectedSizes = {};
+    products.forEach(p => selectedSizes[p.id] = 'M');
+
+    // Cart state
+    let cart = [];
+
+    // 2. DOM INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderProducts('all');
+      updateCartUI();
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Cart Drawer Toggle
+      document.getElementById('openCartBtn').addEventListener('click', () => toggleCart(true));
+    });
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    // 3. THEME MANAGEMENT (Dark / Light)
+    function initTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      updateThemeIcons(isDark);
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const currentlyDark = document.documentElement.classList.toggle('dark');
+        updateThemeIcons(currentlyDark);
+      });
+    }
+
+    function updateThemeIcons(isDark) {
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      if (isDark) {
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+      } else {
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+      }
+    }
+
+    // 4. PRODUCT RENDERING & FILTERING
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+
+      const filtered = filter === 'all' 
+        ? products 
+        : products.filter(p => p.category === filter);
+
+      filtered.forEach(p => {
+        const currentSize = selectedSizes[p.id] || 'M';
+        const card = document.createElement('div');
+        card.className = "group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <!-- IMAGE CONTAINER -->
+            <div class="relative overflow-hidden aspect-[4/5] bg-slate-100 dark:bg-slate-800">
+              <img 
+                src="${p.image}" 
+                alt="${p.title}" 
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              >
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">
+                ${p.categoryLabel}
+              </span>
+            </div>
+
+            <!-- DETAILS -->
+            <div class="p-5 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-brand-teal transition-colors line-clamp-1 font-serif">
+                  ${p.title}
+                </h3>
+                <span class="text-base font-extrabold text-brand-teal dark:text-amber-400 whitespace-nowrap">
+                  ${p.price.toFixed(2).replace('.', ',')} €
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                ${p.description}
+              </p>
+
+              <!-- SIZES SELECTOR -->
+              <div class="pt-1">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Größe wählen</span>
+                <div class="flex items-center gap-2">
+                  ${['S', 'M', 'L', 'XL'].map(sz => `
+                    <button 
+                      type="button"
+                      onclick="selectProductSize(${p.id}, '${sz}')" 
+                      id="size-btn-${p.id}-${sz}"
+                      class="size-pill-${p.id} flex-1 py-1.5 rounded-lg text-xs font-semibold border transition-all ${currentSize === sz ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 border-transparent shadow' : 'border-slate-200 dark:border-slate-700 hover:border-slate-400 text-slate-700 dark:text-slate-300'}"
+                    >
+                      ${sz}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADD TO CART BUTTON -->
+          <div class="p-5 pt-0">
+            <button 
+              onclick="addToCart(${p.id})"
+              class="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-gradient-to-r hover:from-brand-teal hover:to-brand-emerald hover:text-white dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 group/btn"
+            >
+              <svg class="w-4 h-4 text-brand-teal group-hover/btn:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+              </svg>
+              <span>In den Warenkorb</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function selectProductSize(productId, size) {
+      selectedSizes[productId] = size;
+      // Toggle styles of all size buttons for this product
+      const buttons = document.querySelectorAll(`.size-pill-${productId}`);
+      buttons.forEach(btn => {
+        const isCurrent = btn.id === `size-btn-${productId}-${size}`;
+        btn.className = `size-pill-${productId} flex-1 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+          isCurrent 
+            ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 border-transparent shadow' 
+            : 'border-slate-200 dark:border-slate-700 hover:border-slate-400 text-slate-700 dark:text-slate-300'
+        }`;
+      });
+    }
+
+    function filterCategory(cat) {
+      // Update UI active buttons
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brand-teal to-brand-emerald text-white shadow-sm";
+        } else {
+          btn.className = "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all";
+        }
+      });
+
+      renderProducts(cat);
+    }
+
+    // 5. CART ENGINE & OPERATIONS
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const size = selectedSizes[productId] || 'M';
+      const cartKey = `${productId}-${size}`;
+
+      const existingItem = cart.find(item => item.cartKey === cartKey);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          cartKey: cartKey,
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.image,
+          size: size,
+          quantity: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`${product.title} (Größe ${size}) hinzugefügt!`);
+    }
+
+    function changeQuantity(cartKey, delta) {
+      const item = cart.find(i => i.cartKey === cartKey);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.cartKey !== cartKey);
+      }
+
+      updateCartUI();
+    }
+
+    function removeCartItem(cartKey) {
+      cart = cart.filter(i => i.cartKey !== cartKey);
+      updateCartUI();
+      showToast("Artikel aus dem Warenkorb entfernt");
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      const headerBadge = document.getElementById('cartHeaderBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const grandTotalEl = document.getElementById('cartGrandTotal');
+
+      const totalCount = cart.reduce((acc, curr) => acc + curr.quantity, 0);
+      const subtotal = cart.reduce((acc, curr) => acc + (curr.price * curr.quantity), 0);
+
+      // Update badges
+      badge.textContent = totalCount;
+      headerBadge.textContent = `${totalCount} Artikel`;
+
+      // Bouncing animation on badge
+      badge.classList.add('scale-125');
+      setTimeout(() => badge.classList.remove('scale-125'), 200);
+
+      // Update cart drawer items
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center p-8 text-slate-400">
+            <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4 text-slate-400">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+            </div>
+            <h4 class="font-bold text-slate-700 dark:text-slate-200">Dein Warenkorb ist noch leer</h4>
+            <p class="text-xs text-slate-400 mt-1 max-w-xs">Finde deine Lieblingsteile in unserer aktuellen Kollektion und lege sie hier ab.</p>
+            <button onclick="toggleCart(false)" class="mt-6 px-6 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold">
+              Kollektion durchstöbern
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+            <img src="${item.image}" alt="${item.title}" class="w-16 h-20 object-cover rounded-xl shrink-0">
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white truncate font-serif">${item.title}</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Größe: <span class="font-semibold text-slate-700 dark:text-slate-200">${item.size}</span></p>
+              <p class="text-xs font-bold text-brand-teal dark:text-amber-400 mt-1">
+                ${(item.price * item.quantity).toFixed(2).replace('.', ',')} €
+              </p>
+            </div>
+            
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <button onclick="removeCartItem('${item.cartKey}')" class="text-slate-400 hover:text-red-500 transition-colors p-1" title="Löschen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+              
+              <div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden bg-white dark:bg-slate-900 text-xs font-bold">
+                <button onclick="changeQuantity('${item.cartKey}', -1)" class="px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">-</button>
+                <span class="px-2.5 py-1 text-slate-800 dark:text-slate-100">${item.quantity}</span>
+                <button onclick="changeQuantity('${item.cartKey}', 1)" class="px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Update total amounts
+      subtotalEl.textContent = `${subtotal.toFixed(2).replace('.', ',')} €`;
+      grandTotalEl.textContent = `${subtotal.toFixed(2).replace('.', ',')} €`;
+    }
+
+    function toggleCart(show) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      const panel = document.getElementById('cartPanel');
+
+      if (show) {
+        drawer.classList.remove('pointer-events-none');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        panel.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('pointer-events-none');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        panel.classList.add('translate-x-full');
+      }
+    }
+
+    // 6. CHECKOUT & NOTIFICATIONS
+    function handleCheckout() {
+      if (cart.length === 0) {
+        showToast("Dein Warenkorb ist leer!");
+        return;
+      }
+      toggleCart(false);
+
+      // Open Success Modal
+      const modal = document.getElementById('checkoutModal');
+      const modalContent = modal.querySelector('div');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modalContent.classList.remove('scale-95');
+
+      // Clear cart
+      cart = [];
+      updateCartUI();
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      const modalContent = modal.querySelector('div');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modalContent.classList.add('scale-95');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMessage');
+      msg.textContent = message;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2500);
+    }
+
+    // 7. CONTACT FORM SUBMIT
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      showToast("Vielen Dank! Deine Nachricht wurde übermittelt.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
