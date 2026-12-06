@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShiaStore Commerce Hub — Dashboard & Analytics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Feine Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+        .transition-theme {
+            transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-[#0b0f19] text-slate-800 dark:text-slate-100 font-sans antialiased transition-theme min-h-screen flex">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-50 w-72 bg-white dark:bg-[#111827] border-r border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out shadow-xl md:shadow-none">
+        <div>
+            <!-- ShiaStore Brand Logo -->
+            <div class="h-20 flex items-center justify-between px-6 border-b border-slate-200/60 dark:border-slate-800/60">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform duration-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Shia<span class="text-brand-500">Store</span></span>
+                            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-brand-500/10 text-brand-600 dark:text-brand-400">PRO</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Global Commerce Hub</p>
+                    </div>
+                </a>
+                <button id="close-sidebar-btn" class="md:hidden text-slate-400 hover:text-slate-600 dark:hover:text-white p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="p-4 space-y-6">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3">Zentrale Steuerung</span>
+                    <nav class="mt-2.5 space-y-1">
+                        <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-sm font-semibold rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20">
+                            <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            Dashboard
+                            <span class="ml-auto w-2 h-2 rounded-full bg-emerald-500"></span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                            Bestellungen
+                            <span class="ml-auto px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">14 Neu</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                            Produkte
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            Kundenkartei
+                        </a>
+                    </nav>
+                </div>
+
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3">Wachstum & Setup</span>
+                    <nav class="mt-2.5 space-y-1">
+                        <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            Performance & Funnel
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                            Kampagnen
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Einstellungen
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Card & User Profile -->
+        <div class="p-4 space-y-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-brand-600/10 via-purple-600/10 to-transparent border border-brand-500/20 dark:border-brand-500/20">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                    <span class="text-xs font-semibold text-brand-600 dark:text-brand-400">Shia AI Assistant</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-3">Live-Bestandsprüfung aktiv. Umsatzprognose liegt +18% über Vorwoche.</p>
+                <button class="w-full py-2 px-3 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-xs font-medium transition shadow-md shadow-brand-500/20">Insights öffnen</button>
+            </div>
+
+            <div class="flex items-center gap-3 pt-3 border-t border-slate-200/60 dark:border-slate-800/60">
+                <div class="relative">
+                    <div class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm ring-2 ring-brand-500/40">
+                        AM
+                    </div>
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white dark:ring-[#111827]"></span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-slate-800 dark:text-white truncate">Alexander Maier</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Store Manager</p>
+                </div>
+                <button title="Abmelden" class="text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 p-1.5 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+
+        <!-- TOPBAR -->
+        <header class="sticky top-0 z-30 h-20 bg-white/80 dark:bg-[#111827]/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-8 flex items-center justify-between transition-theme">
+            
+            <div class="flex items-center gap-3">
+                <button id="open-sidebar-btn" class="md:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+
+                <!-- Suchfeld -->
+                <div class="relative hidden sm:block w-72 lg:w-96">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </span>
+                    <input type="text" placeholder="Bestellungen, SKUs, Kunden durchsuchen..." class="w-full pl-10 pr-12 py-2 text-sm bg-slate-100/80 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 rounded-xl border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-[#0f172a] focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all">
+                    <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                        <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded">⌘K</kbd>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Header Actions & Theme Toggle -->
+            <div class="flex items-center gap-3 sm:gap-4">
+
+                <!-- Live Status Badge -->
+                <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Sync aktiv: Shia Cloud EU-1
+                </div>
+
+                <!-- Benachrichtigungen -->
+                <div class="relative">
+                    <button class="p-2.5 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 transition relative">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                        <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white dark:ring-slate-900"></span>
+                    </button>
+                </div>
+
+                <!-- EDLER DARK/LIGHT-MODE SCHALTER (TOGGLE-SWITCH) -->
+                <div class="flex items-center bg-slate-200/80 dark:bg-slate-800 p-1 rounded-full border border-slate-300 dark:border-slate-700/80 shadow-inner">
+                    <button id="theme-toggle-btn" type="button" aria-label="Dark/Light Mode umschalten" class="group relative flex items-center gap-2 px-2.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer select-none transition-all duration-300">
+                        <!-- Sun Icon (Light) -->
+                        <span class="flex items-center gap-1.5 text-amber-500 dark:text-slate-400 transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="hidden sm:inline-block dark:hidden text-slate-700">Hell</span>
+                        </span>
+
+                        <!-- Indicator Pill -->
+                        <span class="w-7 h-4 bg-slate-300 dark:bg-brand-600 rounded-full relative transition-colors duration-300 flex items-center px-0.5">
+                            <span class="w-3 h-3 bg-white rounded-full shadow transform transition-transform duration-300 translate-x-0 dark:translate-x-3"></span>
+                        </span>
+
+                        <!-- Moon Icon (Dark) -->
+                        <span class="flex items-center gap-1.5 text-slate-400 dark:text-brand-300 transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                            <span class="hidden dark:sm:inline-block text-white">Dunkel</span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Primärer CTA -->
+                <button class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-medium text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all duration-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <span>Neues Produkt</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD BODY -->
+        <main class="p-4 sm:p-8 space-y-8 flex-1 max-w-[1600px] w-full mx-auto">
+            
+            <!-- Welcome Bar & Date Filter -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Willkommen zurück, Alexander! 👋</h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Hier ist die Echtzeit-Performance Ihres ShiaStore Flagship-Stores für heute.</p>
+                </div>
+                <!-- Time Range Tabs -->
+                <div class="inline-flex p-1 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-sm text-xs font-semibold self-start md:self-auto">
+                    <button class="px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">24 Std.</button>
+                    <button class="px-3.5 py-1.5 rounded-lg bg-brand-600 text-white shadow-sm">Letzte 7 Tage</button>
+                    <button class="px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">30 Tage</button>
+                    <button class="px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Dieses Jahr</button>
+                </div>
+            </div>
+
+            <!-- KPI-KARTEN SECTION -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                
+                <!-- KPI 1: Umsatz -->
+                <div class="bg-white dark:bg-[#111827] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-brand-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Gesamtumsatz</span>
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-baseline justify-between">
+                        <div>
+                            <span class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">148.920 €</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 text-xs">
+                        <span class="flex items-center font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                            <svg class="w-3.5 h-3.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            +14,2%
+                        </span>
+                        <span class="text-slate-500 dark:text-slate-400">ggü. Vormonat</span>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Bestellungen -->
+                <div class="bg-white dark:bg-[#111827] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Bestellungen</span>
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-baseline justify-between">
+                        <div>
+                            <span class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">3.428</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 text-xs">
+                        <span class="flex items-center font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                            <svg class="w-3.5 h-3.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            +8,1%
+                        </span>
+                        <span class="text-slate-500 dark:text-slate-400">Ø 43,44 € pro Warenkorb</span>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Neue Kunden -->
+                <div class="bg-white dark:bg-[#111827] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-sky-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Aktive Käufer</span>
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-baseline justify-between">
+                        <div>
+                            <span class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">1.140</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 text-xs">
+                        <span class="flex items-center font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                            <svg class="w-3.5 h-3.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            +22,4%
+                        </span>
+                        <span class="text-slate-500 dark:text-slate-400">Neukundenquote: 68%</span>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Conversion Rate -->
+                <div class="bg-white dark:bg-[#111827] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Conversion-Rate</span>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-baseline justify-between">
+                        <div>
+                            <span class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">3,84 %</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 text-xs">
+                        <span class="flex items-center font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                            <svg class="w-3.5 h-3.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            +0,62%
+                        </span>
+                        <span class="text-slate-500 dark:text-slate-400">Branchenschnitt: 2,4%</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CHARTS SECTION -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Haupdiagramm: Umsatz- & Bestellverlauf (2 Cols) -->
+                <div class="lg:col-span-2 bg-white dark:bg-[#111827] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Umsatz & Bestellanalyse</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Vergleich zwischen Ist-Umsatz und Bestellvolumen</p>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs font-semibold">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+                                <span class="text-slate-600 dark:text-slate-300">Umsatz (€)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                <span class="text-slate-600 dark:text-slate-300">Bestellungen</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Chart Canvas -->
+                    <div class="relative w-full h-[280px] sm:h-[320px]">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Neben-Diagramm: Sales nach Kategorien (1 Col) -->
+                <div class="bg-white dark:bg-[#111827] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Umsatz nach Kategorie</h2>
+                            <button class="text-xs text-brand-600 dark:text-brand-400 font-semibold hover:underline">Bericht</button>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Anteile der Top-Produktsegmente diesen Monat</p>
+                    </div>
+
+                    <div class="relative flex items-center justify-center my-2 h-[200px]">
+                        <canvas id="categoryChart"></canvas>
+                        <div class="absolute text-center pointer-events-none">
+                            <span class="text-xs font-medium text-slate-400 uppercase">Top 1</span>
+                            <p class="text-xl font-extrabold text-slate-900 dark:text-white">Tech</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs">
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-300 font-medium">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>Smart Tech & Audio</span>
+                            <span class="font-bold">42% (62.540 €)</span>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-300 font-medium">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>Minimal Wear</span>
+                            <span class="font-bold">28% (41.700 €)</span>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-300 font-medium">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Home Living</span>
+                            <span class="font-bold">18% (26.800 €)</span>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-300 font-medium">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Accessoires</span>
+                            <span class="font-bold">12% (17.880 €)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZWEI-SPALTIGER BEREICH: AKTUELLE BESTELLUNGEN & TOP-PRODUKTE -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+                <!-- BESTELLTABELLE (2 Spalten breit auf XL) -->
+                <div class="xl:col-span-2 bg-white dark:bg-[#111827] rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm overflow-hidden flex flex-col">
+                    <div class="p-6 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Aktuelle Bestellungen</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Echtzeit-Synchronisierung via Checkout API</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                                Filter
+                            </button>
+                            <button class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                                Alle 3.428 anzeigen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/75 dark:bg-slate-800/40 text-[11px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800/80">
+                                    <th class="py-3 px-5">Bestell-ID</th>
+                                    <th class="py-3 px-5">Kunde</th>
+                                    <th class="py-3 px-5">Produkt</th>
+                                    <th class="py-3 px-5">Betrag</th>
+                                    <th class="py-3 px-5">Status</th>
+                                    <th class="py-3 px-5 text-right">Aktion</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 text-xs sm:text-sm">
+                                
+                                <!-- Order 1 -->
+                                <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
+                                    <td class="py-4 px-5 font-semibold text-brand-600 dark:text-brand-400">#SH-8924</td>
+                                    <td class="py-4 px-5">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-bold flex items-center justify-center text-xs">
+                                                LW
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-slate-900 dark:text-slate-100">Laura Weber</p>
+                                                <p class="text-[11px] text-slate-400">München, DE</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-5 text-slate-600 dark:text-slate-300">ShiaPods Pro ANC (Graphit)</td>
+                                    <td class="py-4 px-5 font-bold text-slate-900 dark:text-white">189,00 €</td>
+                                    <td class="py-4 px-5">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                            Bezahlt
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-5 text-right">
+                                        <button class="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Order 2 -->
+                                <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
+                                    <td class="py-4 px-5 font-semibold text-brand-600 dark:text-brand-400">#SH-8923</td>
+                                    <td class="py-4 px-5">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-bold flex items-center justify-center text-xs">
+                                                MK
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-slate-900 dark:text-slate-100">Maximilian Kraus</p>
+                                                <p class="text-[11px] text-slate-400">Zürich, CH</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Titan Smart Chrono 44mm</td>
+                                    <td class="py-4 px-5 font-bold text-slate-900 dark:text-white">349,00 €</td>
+                                    <td class="py-4 px-5">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                                            Im Versand
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-5 text-right">
+                                        <button class="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Order 3 -->
+                                <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
+                                    <td class="py-4 px-5 font-semibold text-brand-600 dark:text-brand-400">#SH-8922</td>
+                                    <td class="py-4 px-5">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 font-bold flex items-center justify-center text-xs">
+                                                SL
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-slate-900 dark:text-slate-100">Sarah Lindemann</p>
+                                                <p class="text-[11px] text-slate-400">Wien, AT</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Merino Knit Hoodie (Sand)</td>
+                                    <td class="py-4 px-5 font-bold text-slate-900 dark:text-white">129,50 €</td>
+                                    <td class="py-4 px-5">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                            In Bearbeitung
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-5 text-right">
+                                        <button class="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Order 4 -->
+                                <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
+                                    <td class="py-4 px-5 font-semibold text-brand-600 dark:text-brand-400">#SH-8921</td>
+                                    <td class="py-4 px-5">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center text-xs">
+                                                JS
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-slate-900 dark:text-slate-100">Jan Schneider</p>
+                                                <p class="text-[11px] text-slate-400">Hamburg, DE</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Desk Pad Vegan Leather XXL</td>
+                                    <td class="py-4 px-5 font-bold text-slate-900 dark:text-white">59,00 €</td>
+                                    <td class="py-4 px-5">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                            Bezahlt
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-5 text-right">
+                                        <button class="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Table Footer Pagination / Quick Info -->
+                    <div class="p-4 bg-slate-50/50 dark:bg-slate-800/20 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span>Zeige 4 von 3.428 Datensätzen</span>
+                        <div class="flex items-center gap-1">
+                            <button class="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 disabled:opacity-40">Zurück</button>
+                            <button class="px-2.5 py-1 rounded bg-brand-600 text-white font-semibold">1</button>
+                            <button class="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100">2</button>
+                            <button class="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100">Weiter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOP PRODUKT-KARTEN (1 Spalte breit) -->
+                <div class="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200/80 dark:border-slate-800/80 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Bestseller Produkte</h2>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500">Top 3</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Höchste Nachfrage & bester Lagerumschlag</p>
+
+                        <!-- Produktliste -->
+                        <div class="space-y-4">
+                            
+                            <!-- Produkt 1 -->
+                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/50 dark:border-slate-700/50 hover:border-brand-500/40 transition">
+                                <div class="w-14 h-14 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 flex-shrink-0 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-xs font-bold text-slate-900 dark:text-white truncate">ShiaPods Pro ANC</h4>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">742 Stück verkauft</p>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="text-xs font-extrabold text-slate-900 dark:text-white">189,00 €</span>
+                                        <span class="text-[10px] text-emerald-500 font-semibold">Auf Lager (148)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Produkt 2 -->
+                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/50 dark:border-slate-700/50 hover:border-brand-500/40 transition">
+                                <div class="w-14 h-14 rounded-xl bg-purple-500/10 dark:bg-purple-500/20 flex-shrink-0 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-xs font-bold text-slate-900 dark:text-white truncate">Titan Smart Chrono 44</h4>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">419 Stück verkauft</p>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="text-xs font-extrabold text-slate-900 dark:text-white">349,00 €</span>
+                                        <span class="text-[10px] text-amber-500 font-semibold">Nur noch 12 Stk.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Produkt 3 -->
+                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/50 dark:border-slate-700/50 hover:border-brand-500/40 transition">
+                                <div class="w-14 h-14 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 flex-shrink-0 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-xs font-bold text-slate-900 dark:text-white truncate">Minimal Desk Mat XL</h4>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">890 Stück verkauft</p>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="text-xs font-extrabold text-slate-900 dark:text-white">59,00 €</span>
+                                        <span class="text-[10px] text-emerald-500 font-semibold">Auf Lager (310)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Bottom Inventory Notice -->
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Automatischer Restock aktiv</span>
+                        <button class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">Bestand anpassen &rarr;</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="mt-auto px-4 sm:px-8 py-5 border-t border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>&copy; 2025 ShiaStore Technologies Inc. Alle Rechte vorbehalten. Agentur-Design-System v2.4.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-brand-500 transition">Datenschutz</a>
+                <a href="#" class="hover:text-brand-500 transition">Schnittstellen (API)</a>
+                <a href="#" class="hover:text-brand-500 transition">System-Status</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT: THEME TOGGLE, CHARTS & MOBILE SIDEBAR -->
+    <script>
+        // 1. THEME SWITCH LOGIC (DARK / LIGHT MODE)
+        const html = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+
+        // Initialisiere Theme basierend auf Vorliebe oder gespeicherter Einstellung
+        const savedTheme = localStorage.getItem('shiastore_theme');
+        if (savedTheme) {
+            if (savedTheme === 'light') {
+                html.classList.remove('dark');
+            } else {
+                html.classList.add('dark');
+            }
+        } else {
+            // Default: Dark-Mode für erstklassigen High-End Look
+            html.classList.add('dark');
+        }
+
+        // Toggle Event Listener
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('shiastore_theme', isDark ? 'dark' : 'light');
+            updateChartsTheme(isDark);
+        });
+
+        // 2. MOBILE SIDEBAR DRAWER LOGIC
+        const sidebar = document.getElementById('sidebar');
+        const openSidebarBtn = document.getElementById('open-sidebar-btn');
+        const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+        const backdrop = document.getElementById('mobile-backdrop');
+
+        function openDrawer() {
+            sidebar.classList.remove('-translate-x-full');
+            backdrop.classList.remove('hidden');
+        }
+
+        function closeDrawer() {
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+
+        openSidebarBtn.addEventListener('click', openDrawer);
+        closeSidebarBtn.addEventListener('click', closeDrawer);
+        backdrop.addEventListener('click', closeDrawer);
+
+        // 3. CHART.JS CONFIGURATION
+        let revenueChartInstance = null;
+        let categoryChartInstance = null;
+
+        function getChartColors(isDark) {
+            return {
+                gridColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)',
+                textColor: isDark ? '#94a3b8' : '#64748b',
+                tooltipBg: isDark ? '#1e293b' : '#ffffff',
+                tooltipText: isDark ? '#f8fafc' : '#0f172a',
+                tooltipBorder: isDark ? '#334155' : '#e2e8f0',
+            };
+        }
+
+        function initCharts() {
+            const isDark = html.classList.contains('dark');
+            const colors = getChartColors(isDark);
+
+            // A) REVENUE & ORDERS CHART
+            const ctxRev = document.getElementById('revenueChart').getContext('2d');
+            
+            // Gradients
+            const gradIndigo = ctxRev.createLinearGradient(0, 0, 0, 300);
+            gradIndigo.addColorStop(0, 'rgba(99, 102, 241, 0.45)');
+            gradIndigo.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+
+            revenueChartInstance = new Chart(ctxRev, {
+                type: 'line',
+                data: {
+                    labels: ['01. Mai', '04. Mai', '08. Mai', '12. Mai', '16. Mai', '20. Mai', '24. Mai', '28. Mai', 'Heute'],
+                    datasets: [
+                        {
+                            label: 'Umsatz (€)',
+                            data: [12400, 15800, 14200, 21900, 18400, 26800, 22100, 31400, 38920],
+                            borderColor: '#6366f1',
+                            backgroundColor: gradIndigo,
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#6366f1',
+                            pointHoverRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Bestellungen',
+                            data: [210, 280, 250, 420, 310, 520, 390, 610, 780],
+                            borderColor: '#34d399',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false,
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: colors.tooltipBg,
+                            titleColor: colors.tooltipText,
+                            bodyColor: colors.tooltipText,
+                            borderColor: colors.tooltipBorder,
+                            borderWidth: 1,
+                            padding: 12,
+                            boxPadding: 6,
+                            usePointStyle: true,
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: colors.textColor, font: { family: 'Plus Jakarta Sans', size: 11 } }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            grid: { color: colors.gridColor },
+                            ticks: { 
+                                color: colors.textColor, 
+                                font: { family: 'Plus Jakarta Sans', size: 11 },
+                                callback: val => val >= 1000 ? (val/1000) + 'k €' : val + ' €'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: false,
+                            position: 'right',
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+
+            // B) CATEGORY DOUGHNUT CHART
+            const ctxCat = document.getElementById('categoryChart').getContext('2d');
+            categoryChartInstance = new Chart(ctxCat, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Smart Tech & Audio', 'Minimal Wear', 'Home Living', 'Accessoires'],
+                    datasets: [{
+                        data: [42, 28, 18, 12],
+                        backgroundColor: [
+                            '#4f46e5',
+                            '#a855f7',
+                            '#fbbf24',
+                            '#34d399'
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '76%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: colors.tooltipBg,
+                            titleColor: colors.tooltipText,
+                            bodyColor: colors.tooltipText,
+                            borderColor: colors.tooltipBorder,
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Dynamische Aktualisierung der Chart-Farben bei Theme-Wechsel
+        function updateChartsTheme(isDark) {
+            const colors = getChartColors(isDark);
+            
+            if (revenueChartInstance) {
+                revenueChartInstance.options.scales.x.ticks.color = colors.textColor;
+                revenueChartInstance.options.scales.y.ticks.color = colors.textColor;
+                revenueChartInstance.options.scales.y.grid.color = colors.gridColor;
+                revenueChartInstance.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
+                revenueChartInstance.options.plugins.tooltip.titleColor = colors.tooltipText;
+                revenueChartInstance.options.plugins.tooltip.bodyColor = colors.tooltipText;
+                revenueChartInstance.options.plugins.tooltip.borderColor = colors.tooltipBorder;
+                revenueChartInstance.update();
+            }
+
+            if (categoryChartInstance) {
+                categoryChartInstance.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
+                categoryChartInstance.options.plugins.tooltip.titleColor = colors.tooltipText;
+                categoryChartInstance.options.plugins.tooltip.bodyColor = colors.tooltipText;
+                categoryChartInstance.options.plugins.tooltip.borderColor = colors.tooltipBorder;
+                categoryChartInstance.update();
+            }
+        }
+
+        // Start Charts nach Laden
+        window.addEventListener('DOMContentLoaded', initCharts);
+    </script>
+</body>
+</html>
